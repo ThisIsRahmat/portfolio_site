@@ -1,0 +1,190 @@
+/*
+  Global styles — refined minimalism, editorial feel.
+  Inspired by dead-simple-sites entries: warm paper background,
+  generous line-height, serif typography, single column.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+
+:root {
+  --bg: #f3efe7;
+  --bg-elevated: #ebe5d8;
+  --ink: #1c1a17;
+  --ink-soft: #4a463f;
+  --ink-muted: #8a857a;
+  --rule: #d9d2c3;
+  --accent: #8b3a1f;
+
+  --serif-display: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+  --serif-body: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+
+  --measure: 36rem;
+  --pad-x: clamp(1.25rem, 4vw, 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle paper texture — barely-there warmth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(139, 58, 31, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(28, 26, 23, 0.02) 0%, transparent 50%);
+  z-index: -1;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad-x) 5rem;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--serif-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  font-family: var(--serif-body);
+  font-style: italic;
+  margin-top: 3.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-family: var(--serif-body);
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+}
+
+p + p {
+  margin-top: -0.25rem;
+}
+
+strong {
+  font-weight: 500;
+}
+
+em {
+  font-style: italic;
+}
+
+/* Links — quiet by default, warm on hover */
+a {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(to right, var(--ink) 0%, var(--ink) 100%);
+  background-size: 100% 1px;
+  background-position: 0 92%;
+  background-repeat: no-repeat;
+  transition: color 200ms ease, background-image 200ms ease;
+}
+
+a:hover {
+  color: var(--accent);
+  background-image: linear-gradient(to right, var(--accent) 0%, var(--accent) 100%);
+}
+
+code {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  font-size: 0.85em;
+  background: var(--bg-elevated);
+  padding: 0.1em 0.4em;
+  border-radius: 2px;
+}
+
+/* Lists — cleaner than browser default */
+ul, ol {
+  padding-left: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* Site header & footer */
+.site-header,
+.site-footer {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.site-header {
+  padding-top: 2.5rem;
+  padding-bottom: 0;
+}
+
+.site-footer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+}
+
+.site-footer p {
+  margin: 0;
+  color: inherit;
+}
+
+/* Selection */
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
