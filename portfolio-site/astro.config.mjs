@@ -41,6 +41,10 @@ export default defineConfig({
             enabled: true
         },
 
-        imageService: "cloudflare"
+        // Every page is static, so optimise images once at build time with sharp
+        // instead of on request through Cloudflare Image Transformations.
+        imageService: 'compile',
+        // Prerender in Node so build-time code (sharp, OG image generation) can run.
+        prerenderEnvironment: 'node',
     }),
 });
