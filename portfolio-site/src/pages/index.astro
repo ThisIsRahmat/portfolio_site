@@ -14,46 +14,6 @@ const projects = allProjects.slice(0, HOME_PROJECTS);
 const posts = allPosts.slice(0, HOME_POSTS);
 const totalProjects = allProjects.length;
 const totalPosts = allPosts.length;
-
-// Edit this list with your own experience.
-// Use `current: true` for the role you're in right now.
-const experience = [
-  {
-    period: 'Today',
-    title: 'Senior Engineer',
-    org: 'Acme Studio',
-    orgUrl: 'https://example.com',
-    current: true,
-  },
-  {
-    period: '2023 — 2025',
-    title: 'Product Engineer',
-    org: 'Northwind',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: 'Spring 2023',
-    title: 'Took three months off to travel through Japan and Vietnam 🌏',
-    note: true,
-  },
-  {
-    period: '2020 — 2023',
-    title: 'Software Engineer',
-    org: 'Globex',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: '2018 — 2020',
-    title: 'Junior Developer',
-    org: 'Initech',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: '2017 — 2018',
-    title: 'Freelance and side projects',
-    note: true,
-  },
-];
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -136,57 +96,5 @@ const experience = [
     margin-top: 0;
     margin-bottom: 2rem;
     font-size: 1.05rem;
-  }
-
-  .timeline {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    counter-reset: timeline;
-  }
-
-  .timeline li {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: baseline;
-  }
-
-  .timeline li:last-child {
-    border-bottom: none;
-  }
-
-  .timeline .period {
-    font-family: var(--serif-body);
-    font-size: 0.85rem;
-    font-feature-settings: 'tnum' 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    padding-top: 0.15rem;
-  }
-
-  .timeline h3 {
-    font-weight: 400;
-    line-height: 1.45;
-  }
-
-  .timeline .note {
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-
-  /* On narrow screens stack the period above the entry */
-  @media (max-width: 540px) {
-    .timeline li {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-      padding: 1rem 0;
-    }
-    .timeline .period {
-      padding-top: 0;
-    }
   }
 </style>
