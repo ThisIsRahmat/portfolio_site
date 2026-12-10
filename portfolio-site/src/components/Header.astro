@@ -1,50 +1,95 @@
 ---
+import { SITE_TITLE } from '../consts';
 import { getPosts, getProjects } from '../lib/content';
 
 const pathname = Astro.url.pathname;
-const isActive = (href: string) => {
-  if (href === '/') return pathname === '/';
-  return pathname.startsWith(href);
-};
+const isHome = pathname === '/';
+const isActive = (href: string) => pathname.startsWith(href);
 
-// Sections with nothing published yet are left out of the nav.
+// Sections with nothing published yet are left out.
 const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 
 const links = [
-  { href: '/', label: 'about', show: true },
   { href: '/projects/', label: 'projects', show: projects.length > 0 },
   { href: '/writing/', label: 'writing', show: posts.length > 0 },
 ].filter((l) => l.show);
 ---
 
-<header class="site-header">
-  <nav aria-label="Main">
-    <ul>
-      {
-        links.map((link) => (
-          <li>
-            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+<header class:list={['site-header', { home: isHome }]}>
+  {
+    isHome ? (
+      <h1 class="site-name">{SITE_TITLE}</h1>
+    ) : (
+      <a class="site-name" href="/">
+        {SITE_TITLE}
+      </a>
+    )
+  }
+  {
+    links.length > 0 && (
+      <nav aria-label="Main">
+        <ul>
+          {links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
 </header>
 
 <style>
+  .site-name {
+    display: inline-block;
+    font-family: var(--serif-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--ink);
+    background-image: none;
+    margin: 0;
+  }
+
+  a.site-name:hover {
+    color: var(--accent);
+    background-image: none;
+  }
+
+  /* On the home page the name is the page heading. */
+  .home .site-name {
+    font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+  }
+
   nav ul {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0.4rem 0 0;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.35rem;
     font-size: 0.95rem;
+  }
+
+  .home nav ul {
+    margin-top: 0.75rem;
   }
 
   nav li {
     margin: 0;
+  }
+
+  /* Dot separators between links. */
+  nav li + li::before {
+    content: '·';
+    margin-right: 0.35rem;
+    color: var(--ink-muted);
   }
 
   nav a {
