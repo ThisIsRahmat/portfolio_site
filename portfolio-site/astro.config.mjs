@@ -6,6 +6,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 
+// `astro dev` vs `astro build`. The config doesn't receive the command directly.
+const isDev = process.argv.includes('dev');
+
 // https://astro.build/config
 export default defineConfig({
     site: 'https://thisisrahmat.com',
@@ -71,7 +74,10 @@ export default defineConfig({
 
         // Every page is static, so optimise images once at build time with sharp
         // instead of on request through Cloudflare Image Transformations.
-        imageService: 'compile',
+        // In dev, images are served unresized: the adapter's dev image service
+        // fails on the first page load after starting (a load-order bug,
+        // "Cannot read properties of undefined (reading 'validateOptions')").
+        imageService: isDev ? 'passthrough' : 'compile',
         // Prerender in Node so build-time code (sharp, OG image generation) can run.
         prerenderEnvironment: 'node',
     }),
