@@ -1,5 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_ROLE, SITE_TITLE } from '../../consts';
 import { coverImage, getPosts, getProjects, type Project } from '../../lib/content';
 import { renderOgImage, type OgOptions } from '../../lib/og';
 
@@ -19,7 +19,7 @@ export const getStaticPaths = (async () => {
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 
   const pages: { params: { path: string }; props: OgOptions }[] = [
-    { params: { path: 'default' }, props: { title: SITE_TITLE, subtitle: SITE_DESCRIPTION, footer } },
+    { params: { path: 'default' }, props: { title: SITE_TITLE, subtitle: SITE_ROLE, footer } },
     ...projects.map((p) => ({
       params: { path: `projects/${p.id}` },
       props: { title: p.data.title, subtitle: p.data.summary, kicker: 'Project', coverPath: coverPath(p), footer },

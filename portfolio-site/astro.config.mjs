@@ -8,37 +8,55 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://example.com',
+    site: 'https://thisisrahmat.com',
     integrations: [mdx(), sitemap()],
     redirects: {
         // Old page name.
         '/work': '/projects/',
     },
 
-    //   fonts: [
-    //       {
-    //           provider: fontProviders.local(),
-    //           name: 'Atkinson',
-    //           cssVariable: '--font-atkinson',
-    //           fallbacks: ['sans-serif'],
-    //           options: {
-    //               variants: [
-    //                   {
-    //                       src: ['./src/assets/fonts/atkinson-regular.woff'],
-    //                       weight: 400,
-    //                       style: 'normal',
-    //                       display: 'swap',
-    //                   },
-    //                   {
-    //                       src: ['./src/assets/fonts/atkinson-bold.woff'],
-    //                       weight: 700,
-    //                       style: 'normal',
-    //                       display: 'swap',
-    //                   },
-    //               ],
-    //           },
-    //       },
-    // 	],
+    // Self-hosted fonts (OFL, from Fontsource): no request to Google, and
+    // Astro adds preload links and size-matched fallbacks to limit layout shift.
+    fonts: [
+        {
+            provider: fontProviders.local(),
+            name: 'Fraunces',
+            cssVariable: '--font-fraunces',
+            fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
+            options: {
+                variants: [
+                    {
+                        src: ['./src/assets/fonts/fraunces-latin-opsz-normal.woff2'],
+                        weight: '100 900',
+                        style: 'normal',
+                        display: 'swap',
+                    },
+                ],
+            },
+        },
+        {
+            provider: fontProviders.local(),
+            name: 'Newsreader',
+            cssVariable: '--font-newsreader',
+            fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
+            options: {
+                variants: [
+                    {
+                        src: ['./src/assets/fonts/newsreader-latin-wght-normal.woff2'],
+                        weight: '200 800',
+                        style: 'normal',
+                        display: 'swap',
+                    },
+                    {
+                        src: ['./src/assets/fonts/newsreader-latin-wght-italic.woff2'],
+                        weight: '200 800',
+                        style: 'italic',
+                        display: 'swap',
+                    },
+                ],
+            },
+        },
+    ],
 
     adapter: cloudflare({
         platformProxy: {

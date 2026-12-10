@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { SITE_TITLE } from '../consts';
 
@@ -21,6 +22,9 @@ const imageAlt = title;
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
+
+<Font cssVariable="--font-fraunces" preload />
+<Font cssVariable="--font-newsreader" preload={[{ style: 'normal' }]} />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="canonical" href={canonicalURL} />

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from '../consts';
 import { getPosts, getProjectsFeaturedFirst } from '../lib/content';
 
 // Latest entries, featured projects first. Sections hide when empty.
@@ -16,7 +16,7 @@ const totalProjects = allProjects.length;
 const totalPosts = allPosts.length;
 ---
 
-<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<Layout title={`${SITE_TITLE} · ${SITE_ROLE}`} description={SITE_DESCRIPTION}>
       <h1>Rahmat Junaid</h1>
       <p class="role">AI Engineer + Educator, UK</p>
 
