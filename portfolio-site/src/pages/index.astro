@@ -1,8 +1,19 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getPosts, getProjectsFeaturedFirst } from '../lib/content';
+
+// Latest entries, featured projects first. Sections hide when empty.
+const HOME_PROJECTS = 4;
+const HOME_POSTS = 5;
+const allProjects = await getProjectsFeaturedFirst();
+const allPosts = await getPosts();
+const projects = allProjects.slice(0, HOME_PROJECTS);
+const posts = allPosts.slice(0, HOME_POSTS);
+const totalProjects = allProjects.length;
+const totalPosts = allPosts.length;
 
 // Edit this list with your own experience.
 // Use `current: true` for the role you're in right now.
@@ -45,14 +56,7 @@ const experience = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  </head>
-  <body>
-   {/* <Header /> */}
-    <main>
+<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
       <h1>Rahmat Junaid</h1>
       <p class="role">AI Engineer + Educator, UK</p>
 
@@ -65,53 +69,67 @@ const experience = [
       </p>
 
       <p>
-        Outside of work I like to bake and read. </br> My last read was <em>Yesteryear</em> by Carol Burke
+        Outside of work I like to bake and read. <br /> My last read was <em>Yesteryear</em> by Carol Burke
       </p>
 
       <p>
         I'm currently exploring opportunities in AI engineering and research. 
       </p>
 
+      {
+        projects.length > 0 && (
+          <section aria-labelledby="built">
+            <h2 id="built">Things I've built</h2>
+            {projects.map((project, i) => (
+              <ProjectCard project={project} eager={i === 0} />
+            ))}
+            {totalProjects > projects.length && (
+              <p class="more">
+                <a href="/projects/">All projects →</a>
+              </p>
+            )}
+          </section>
+        )
+      }
 
-       {/*  Fill in experience later */}
-
-     {/*   <h2>Experience</h2>
-
-    <ol class="timeline">
-        {
-          experience.map((item) => (
-            <li>
-              <span class="period">{item.period}</span>
-              <span class="entry">
-                {item.note ? (
-                  <span class="note">{item.title}</span>
-                ) : (
-                  <h3>
-                    {item.title} at{' '}
-                    {item.orgUrl ? <a href={item.orgUrl}>{item.org}</a> : item.org}
-                  </h3>
-                )}
-              </span>
-            </li>
-          ))
-        }
-      </ol> */}
-
-      {/*  Fill in contact info later */}
-
-      {/* <h2>Contact</h2>  */}
+      {
+        posts.length > 0 && (
+          <section aria-labelledby="written">
+            <h2 id="written">Things I've written</h2>
+            <PostList posts={posts} />
+            {totalPosts > posts.length && (
+              <p class="more">
+                <a href="/writing/">All writing →</a>
+              </p>
+            )}
+          </section>
+        )
+      }
 
       <p>
         You can reach me at  <a href="mailto:thisisrahmat@gmail.com">email</a> , or find me on
         <a href="https://www.linkedin.com/in/rahmat-junaid/">LinkedIn</a> and
         <a href="https://github.com/thisisrahmat">GitHub</a>.
       </p>
-    </main>
-    <Footer />
-  </body>
-</html>
+</Layout>
 
 <style>
+  /* The first card/post's top rule doubles as the heading underline. */
+  section h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  section {
+    margin-bottom: 3rem;
+  }
+
+  .more {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+
   .role {
     color: var(--ink-soft);
     font-style: italic;

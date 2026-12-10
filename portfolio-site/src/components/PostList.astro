@@ -1,0 +1,77 @@
+---
+import { formatDate, type Post } from '../lib/content';
+import DraftBadge from './DraftBadge.astro';
+
+interface Props {
+  posts: Post[];
+  /** Show the one-line summary under each title. */
+  showSummary?: boolean;
+}
+
+const { posts, showSummary = false } = Astro.props;
+---
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <time class="post-date" datetime={post.data.date.toISOString()}>
+          {formatDate(post.data.date, 'month')}
+        </time>
+        <div>
+          <a class="post-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+          {post.data.draft && <DraftBadge />}
+          {showSummary && <p class="post-summary">{post.data.summary}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .posts li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.25rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .posts li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-date {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .post-title {
+    font-family: var(--serif-display);
+    font-size: 1.2rem;
+    margin-right: 0.4rem;
+  }
+
+  .post-summary {
+    margin: 0.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 540px) {
+    .posts li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

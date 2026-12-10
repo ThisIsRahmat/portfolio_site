@@ -183,6 +183,24 @@ li {
   color: inherit;
 }
 
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: var(--pad-x);
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--bg);
+  background-image: none;
+  border-radius: 3px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--bg);
+}
+
 /* Selection */
 ::selection {
   background: var(--ink);
