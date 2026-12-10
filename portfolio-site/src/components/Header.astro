@@ -24,11 +24,11 @@ const links = [
     photo ? (
       isHome ? (
         <h1 class="site-photo">
-          <Image src={photo} alt={SITE_TITLE} width={96} height={96} densities={[1, 2]} fit="cover" loading="eager" fetchpriority="high" />
+          <Image src={photo} alt={SITE_TITLE} width={64} height={64} densities={[1, 2]} fit="cover" loading="eager" fetchpriority="high" />
         </h1>
       ) : (
         <a class="site-photo small" href="/">
-          <Image src={photo} alt={`${SITE_TITLE}, home`} width={56} height={56} densities={[1, 2]} fit="cover" loading="eager" />
+          <Image src={photo} alt={`${SITE_TITLE}, home`} width={44} height={44} densities={[1, 2]} fit="cover" loading="eager" />
         </a>
       )
     ) : isHome ? (
@@ -76,17 +76,17 @@ const links = [
 
   .site-photo {
     display: block;
-    width: 96px;
-    height: 96px;
-    margin: 0 0 0.9rem;
+    width: 64px;
+    height: 64px;
+    margin: 0 0 0.75rem;
     border-radius: 50%;
     background-image: none;
   }
 
   .site-photo.small {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 0.6rem;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.5rem;
   }
 
   .site-photo img {
