@@ -27,7 +27,13 @@ const buttons = [
 ].filter(Boolean) as { href: string; label: string }[];
 ---
 
-<Layout title={`${title} · ${SITE_TITLE}`} description={summary}>
+<Layout
+  title={`${title} · ${SITE_TITLE}`}
+  description={summary}
+  image={`/og/projects/${project.id}.png`}
+  type="article"
+  publishedTime={date}
+>
   <article>
     {cover && <ProjectMedia cover={cover} />}
 

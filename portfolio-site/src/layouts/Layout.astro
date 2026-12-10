@@ -2,19 +2,17 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import type { Props as HeadProps } from '../components/BaseHead.astro';
 
-interface Props {
-  title: string;
-  description: string;
-}
+type Props = HeadProps;
 
-const { title, description } = Astro.props;
+const props = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead {...props} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

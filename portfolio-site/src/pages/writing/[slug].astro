@@ -20,7 +20,13 @@ const { title, summary, date, tags, draft } = post.data;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${title} · ${SITE_TITLE}`} description={summary}>
+<Layout
+  title={`${title} · ${SITE_TITLE}`}
+  description={summary}
+  image={`/og/writing/${post.id}.png`}
+  type="article"
+  publishedTime={date}
+>
   <article>
     <header class="post-header">
       <p class="meta">
