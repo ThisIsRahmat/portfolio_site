@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE_TITLE } from '../consts';
 import { getPosts, getProjects } from '../lib/content';
+import { photo } from '../lib/photo';
 
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
@@ -17,7 +19,19 @@ const links = [
 
 <header class:list={['site-header', { home: isHome }]}>
   {
-    isHome ? (
+    /* Your photo is the header. The image's alt text keeps your name as the
+       page heading for screen readers and search engines. */
+    photo ? (
+      isHome ? (
+        <h1 class="site-photo">
+          <Image src={photo} alt={SITE_TITLE} width={96} height={96} densities={[1, 2]} fit="cover" loading="eager" fetchpriority="high" />
+        </h1>
+      ) : (
+        <a class="site-photo small" href="/">
+          <Image src={photo} alt={`${SITE_TITLE}, home`} width={56} height={56} densities={[1, 2]} fit="cover" loading="eager" />
+        </a>
+      )
+    ) : isHome ? (
       <h1 class="site-name">{SITE_TITLE}</h1>
     ) : (
       <a class="site-name" href="/">
@@ -58,6 +72,34 @@ const links = [
   a.site-name:hover {
     color: var(--accent);
     background-image: none;
+  }
+
+  .site-photo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 0 0.9rem;
+    border-radius: 50%;
+    background-image: none;
+  }
+
+  .site-photo.small {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0.6rem;
+  }
+
+  .site-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-elevated);
+  }
+
+  a.site-photo:hover img {
+    opacity: 0.85;
   }
 
   nav ul {
