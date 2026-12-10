@@ -11,6 +11,28 @@ import { z } from 'astro/zod';
  * See src/lib/content.ts.
  */
 
+/**
+ * Refuse to publish entries that still have placeholder text: a
+ * non-draft entry whose title or summary contains TODO or EXAMPLE fails
+ * the build. (Scaffolded drafts start with summary "TODO".)
+ */
+const PLACEHOLDER = /\b(TODO|EXAMPLE)\b/;
+function noPlaceholdersWhenPublished(
+  data: { draft: boolean; title: string; summary: string },
+  ctx: z.RefinementCtx,
+) {
+  if (data.draft) return;
+  for (const field of ['title', 'summary'] as const) {
+    if (PLACEHOLDER.test(data[field])) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [field],
+        message: `Still has placeholder text (TODO/EXAMPLE). Fill it in, or keep draft: true.`,
+      });
+    }
+  }
+}
+
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>
@@ -51,8 +73,11 @@ const projects = defineCollection({
           /** A full URL, or a path on this site like /writing/my-post/ */
           writeup: z.union([z.url(), z.string().regex(/^\//)]).optional(),
         })
-        .default({}),
-    }),
+        // `links:` with every line commented out parses as null.
+        .nullish()
+        .transform((v) => v ?? {}),
+    })
+    .superRefine(noPlaceholdersWhenPublished),
 });
 
 const writing = defineCollection({
@@ -63,7 +88,8 @@ const writing = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-  }),
+  })
+  .superRefine(noPlaceholdersWhenPublished),
 });
 
 export const collections = { projects, writing };

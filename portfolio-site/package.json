@@ -12,7 +12,9 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "deploy": "astro build && wrangler pages deploy",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "new:project": "node scripts/new.mjs project",
+    "new:post": "node scripts/new.mjs post"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.5.0",
