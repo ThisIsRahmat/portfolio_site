@@ -4,6 +4,13 @@ import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from '../consts';
 import { getPosts, getProjectsFeaturedFirst } from '../lib/content';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// Optional photo next to "Hi, I'm Rahmat.": add src/assets/me.jpg (or .jpeg/.png/.webp)
+// and it appears automatically. With no file, nothing is shown.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/me.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
 
 // Latest entries, featured projects first. Sections hide when empty.
 const HOME_PROJECTS = 4;
@@ -18,10 +25,30 @@ const totalPosts = allPosts.length;
 
 <Layout title={`${SITE_TITLE} · ${SITE_ROLE}`} description={SITE_DESCRIPTION}>
       <div class="intro">
-        <p>Hi, I'm Rahmat.</p>
+        <div class="hello">
+          {
+            photo && (
+              <Image
+                class="photo"
+                src={photo}
+                alt="Photo of Rahmat"
+                width={112}
+                height={112}
+                fit="cover"
+                loading="eager"
+              />
+            )
+          }
+          <p>Hi, I'm Rahmat.</p>
+        </div>
         <p>I am a software engineer based in the UK, working on AI and cloud. I like building AI tools and explaining them.</p>
         <p>I just recently completed a MSc in Computer Science and AI (to Distinction)</p>
         <p>I am currently open to Applied AI roles at product or dev-tool companies.</p>
+        <p>
+          You can contact me at: <a href="mailto:thisisrahmat@gmail.com">email</a>,
+          <a href="https://www.linkedin.com/in/rahmat-junaid/">LinkedIn</a> and
+          <a href="https://github.com/thisisrahmat">GitHub</a>.
+        </p>
       </div>
 
       {
@@ -53,18 +80,32 @@ const totalPosts = allPosts.length;
           </section>
         )
       }
-
-      <p>
-        You can contact me at: <a href="mailto:thisisrahmat@gmail.com">email</a>,
-        <a href="https://www.linkedin.com/in/rahmat-junaid/">LinkedIn</a> and
-        <a href="https://github.com/thisisrahmat">GitHub</a>.
-      </p>
 </Layout>
 
 <style>
   /* Clear space between the short intro paragraphs. */
   .intro p {
     margin: 0 0 1.4rem;
+  }
+
+  .hello {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .hello p {
+    margin: 0;
+  }
+
+  .photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
   }
 
   /* The first card/post's top rule doubles as the heading underline. */
