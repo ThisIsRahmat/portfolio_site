@@ -17,9 +17,12 @@ const totalPosts = allPosts.length;
 ---
 
 <Layout title={`${SITE_TITLE} · ${SITE_ROLE}`} description={SITE_DESCRIPTION}>
-      <p>
-        Hi, I'm Rahmat. I am a software engineer based in the UK, working on AI and cloud. I like building AI tools and explaining them. Currently looking for Applied AI roles at product companies.
-      </p>
+      <div class="intro">
+        <p>Hi, I'm Rahmat.</p>
+        <p>I am a software engineer based in the UK, working on AI and cloud. I like building AI tools and explaining them.</p>
+        <p>I just recently completed a MSc in Computer Science and AI (to Distinction)</p>
+        <p>I am currently open to Applied AI roles at product or dev-tool companies.</p>
+      </div>
 
       {
         projects.length > 0 && (
@@ -59,6 +62,11 @@ const totalPosts = allPosts.length;
 </Layout>
 
 <style>
+  /* Clear space between the short intro paragraphs. */
+  .intro p {
+    margin: 0 0 1.4rem;
+  }
+
   /* The first card/post's top rule doubles as the heading underline. */
   section h2 {
     border-bottom: none;
