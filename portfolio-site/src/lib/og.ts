@@ -28,13 +28,13 @@ const fontFile = (name: string) => readFile(resolve(process.cwd(), 'src/assets/o
 let fontsPromise: Promise<Parameters<typeof satori>[1]['fonts']> | undefined;
 function loadFonts() {
   fontsPromise ??= Promise.all([
-    fontFile('fraunces-latin-400-normal.woff'),
-    fontFile('newsreader-latin-400-normal.woff'),
-    fontFile('newsreader-latin-400-italic.woff'),
-  ]).then(([fraunces, newsreader, newsreaderItalic]) => [
-    { name: 'Fraunces', data: fraunces, weight: 400, style: 'normal' },
-    { name: 'Newsreader', data: newsreader, weight: 400, style: 'normal' },
-    { name: 'Newsreader', data: newsreaderItalic, weight: 400, style: 'italic' },
+    fontFile('ibm-plex-mono-latin-400-normal.woff'),
+    fontFile('ibm-plex-sans-latin-400-normal.woff'),
+    fontFile('ibm-plex-sans-latin-400-italic.woff'),
+  ]).then(([mono, sans, sansItalic]) => [
+    { name: 'Plex Mono', data: mono, weight: 400, style: 'normal' },
+    { name: 'Plex Sans', data: sans, weight: 400, style: 'normal' },
+    { name: 'Plex Sans', data: sansItalic, weight: 400, style: 'italic' },
   ]);
   return fontsPromise;
 }
@@ -75,8 +75,8 @@ export interface OgOptions {
 export async function renderOgImage({ title, subtitle, kicker, coverPath, footer }: OgOptions): Promise<Buffer> {
   const cover = coverPath ? await coverDataUri(coverPath) : undefined;
   const textWidth = cover ? 1200 - 72 * 2 - COVER_W - 56 : 1200 - 72 * 2;
-  const long = title.length > (cover ? 38 : 60);
-  const titleSize = cover ? (long ? 46 : 60) : long ? 64 : 80;
+  const long = title.length > (cover ? 32 : 50);
+  const titleSize = cover ? (long ? 40 : 50) : long ? 56 : 68;
 
   const text = h(
     'div',
@@ -88,17 +88,16 @@ export async function renderOgImage({ title, subtitle, kicker, coverPath, footer
       kicker
         ? h(
             'div',
-            { fontFamily: 'Newsreader', fontSize: 26, letterSpacing: 3, textTransform: 'uppercase', color: COLORS.muted, marginBottom: 18 },
+            { fontFamily: 'Plex Sans', fontSize: 26, letterSpacing: 3, textTransform: 'uppercase', color: COLORS.muted, marginBottom: 18 },
             kicker,
           )
         : null,
       h(
         'div',
         {
-          fontFamily: 'Fraunces',
+          fontFamily: 'Plex Mono',
           fontSize: titleSize,
           lineHeight: 1.1,
-          letterSpacing: -1,
           color: COLORS.ink,
           display: 'block',
           lineClamp: 4,
@@ -109,7 +108,7 @@ export async function renderOgImage({ title, subtitle, kicker, coverPath, footer
         ? h(
             'div',
             {
-              fontFamily: 'Newsreader',
+              fontFamily: 'Plex Sans',
               fontStyle: 'italic',
               fontSize: long ? 28 : 32,
               lineHeight: 1.35,
@@ -122,7 +121,7 @@ export async function renderOgImage({ title, subtitle, kicker, coverPath, footer
           )
         : null,
     ),
-    h('div', { display: 'flex', fontFamily: 'Newsreader', fontSize: 28, color: COLORS.muted }, footer),
+    h('div', { display: 'flex', fontFamily: 'Plex Sans', fontSize: 28, color: COLORS.muted }, footer),
   );
 
   const root = h(

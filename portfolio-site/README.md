@@ -132,7 +132,9 @@ run `npm run dev` and open e.g. `http://localhost:4321/og/projects/<slug>.png`.
 - Site URL is set in `astro.config.mjs` (`site`). Canonical URLs, `og:url`,
   RSS and the sitemap use it.
 - `/work` redirects to `/projects/` (301, via the generated `_redirects`).
-- Fonts (Fraunces, Newsreader) are self-hosted from `src/assets/fonts/`
-  (SIL Open Font License, licences included there).
+- Fonts (IBM Plex Mono for the name, nav, headings and titles; IBM Plex Sans
+  for body text) are self-hosted from `src/assets/fonts/`. The OG renderer
+  uses WOFF copies in `src/assets/og-fonts/`. SIL Open Font License,
+  licences included in both folders.
 
 Based on the [Bear Blog](https://github.com/HermanMartinus/bearblog/) theme.

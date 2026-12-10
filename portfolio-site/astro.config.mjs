@@ -15,20 +15,26 @@ export default defineConfig({
         '/work': '/projects/',
     },
 
-    // Self-hosted fonts (OFL, from Fontsource): no request to Google, and
-    // Astro adds preload links and size-matched fallbacks to limit layout shift.
+    // Self-hosted fonts (IBM Plex, OFL, from Fontsource): no third-party requests,
+    // and Astro adds preload links and size-matched fallbacks to limit layout shift.
     fonts: [
         {
             provider: fontProviders.local(),
-            name: 'Fraunces',
-            cssVariable: '--font-fraunces',
-            fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
+            name: 'IBM Plex Mono',
+            cssVariable: '--font-plex-mono',
+            fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             options: {
                 variants: [
                     {
-                        src: ['./src/assets/fonts/fraunces-latin-opsz-normal.woff2'],
-                        weight: '100 900',
+                        src: ['./src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2'],
+                        weight: 400,
                         style: 'normal',
+                        display: 'swap',
+                    },
+                    {
+                        src: ['./src/assets/fonts/ibm-plex-mono-latin-400-italic.woff2'],
+                        weight: 400,
+                        style: 'italic',
                         display: 'swap',
                     },
                 ],
@@ -36,20 +42,20 @@ export default defineConfig({
         },
         {
             provider: fontProviders.local(),
-            name: 'Newsreader',
-            cssVariable: '--font-newsreader',
-            fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
+            name: 'IBM Plex Sans',
+            cssVariable: '--font-plex-sans',
+            fallbacks: ['system-ui', 'sans-serif'],
             options: {
                 variants: [
                     {
-                        src: ['./src/assets/fonts/newsreader-latin-wght-normal.woff2'],
-                        weight: '200 800',
+                        src: ['./src/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2'],
+                        weight: '100 700',
                         style: 'normal',
                         display: 'swap',
                     },
                     {
-                        src: ['./src/assets/fonts/newsreader-latin-wght-italic.woff2'],
-                        weight: '200 800',
+                        src: ['./src/assets/fonts/ibm-plex-sans-latin-wght-italic.woff2'],
+                        weight: '100 700',
                         style: 'italic',
                         display: 'swap',
                     },
