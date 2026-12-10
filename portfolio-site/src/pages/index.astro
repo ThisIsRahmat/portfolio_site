@@ -1,174 +1,84 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from '../consts';
+import { getPosts, getProjectsFeaturedFirst } from '../lib/content';
 
-// Edit this list with your own experience.
-// Use `current: true` for the role you're in right now.
-const experience = [
-  {
-    period: 'Today',
-    title: 'Senior Engineer',
-    org: 'Acme Studio',
-    orgUrl: 'https://example.com',
-    current: true,
-  },
-  {
-    period: '2023 — 2025',
-    title: 'Product Engineer',
-    org: 'Northwind',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: 'Spring 2023',
-    title: 'Took three months off to travel through Japan and Vietnam 🌏',
-    note: true,
-  },
-  {
-    period: '2020 — 2023',
-    title: 'Software Engineer',
-    org: 'Globex',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: '2018 — 2020',
-    title: 'Junior Developer',
-    org: 'Initech',
-    orgUrl: 'https://example.com',
-  },
-  {
-    period: '2017 — 2018',
-    title: 'Freelance and side projects',
-    note: true,
-  },
-];
+// Latest entries, featured projects first. Sections hide when empty.
+const HOME_PROJECTS = 4;
+const HOME_POSTS = 5;
+const allProjects = await getProjectsFeaturedFirst();
+const allPosts = await getPosts();
+const projects = allProjects.slice(0, HOME_PROJECTS);
+const posts = allPosts.slice(0, HOME_POSTS);
+const totalProjects = allProjects.length;
+const totalPosts = allPosts.length;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  </head>
-  <body>
-   {/* <Header /> */}
-    <main>
-      <h1>Rahmat Junaid</h1>
-      <p class="role">AI Engineer + Educator, UK</p>
+<Layout title={`${SITE_TITLE} · ${SITE_ROLE}`} description={SITE_DESCRIPTION}>
+      <div class="intro">
+        <p>Hi, I'm Rahmat.</p>
+        <p>I am a software engineer based in the UK, working on AI and cloud. I like building AI tools and explaining them.</p>
+        <p>I just recently completed a MSc in Computer Science and AI (to Distinction)</p>
+        <p>I am currently open to Applied AI roles at product or dev-tool companies.</p>
+        <p>
+          You can contact me at: <a href="mailto:thisisrahmat@gmail.com">email</a>,
+          <a href="https://www.linkedin.com/in/rahmat-junaid/">LinkedIn</a> and
+          <a href="https://github.com/thisisrahmat">GitHub</a>.
+        </p>
+      </div>
 
-      <p>
-    Hi, I'm Rahmat, a software engineer with experience working in cloud infrastructure and developer tooling startups. 
-      </p>
-      <p>
-              Most recently I've been getting my MSc in Computer Science and Artificial Intelligence at the University of Nottingham.
-              I'm interested in the use of AI for personalised language learning and computer vision
-      </p>
+      {
+        projects.length > 0 && (
+          <section aria-labelledby="built">
+            <h2 id="built">Things I've built</h2>
+            {projects.map((project, i) => (
+              <ProjectCard project={project} eager={i === 0} />
+            ))}
+            {totalProjects > projects.length && (
+              <p class="more">
+                <a href="/projects/">All projects →</a>
+              </p>
+            )}
+          </section>
+        )
+      }
 
-      <p>
-        Outside of work I like to bake and read. </br> My last read was <em>Yesteryear</em> by Carol Burke
-      </p>
-
-      <p>
-        I'm currently exploring opportunities in AI engineering and research. 
-      </p>
-
-
-       {/*  Fill in experience later */}
-
-     {/*   <h2>Experience</h2>
-
-    <ol class="timeline">
-        {
-          experience.map((item) => (
-            <li>
-              <span class="period">{item.period}</span>
-              <span class="entry">
-                {item.note ? (
-                  <span class="note">{item.title}</span>
-                ) : (
-                  <h3>
-                    {item.title} at{' '}
-                    {item.orgUrl ? <a href={item.orgUrl}>{item.org}</a> : item.org}
-                  </h3>
-                )}
-              </span>
-            </li>
-          ))
-        }
-      </ol> */}
-
-      {/*  Fill in contact info later */}
-
-      {/* <h2>Contact</h2>  */}
-
-      <p>
-        You can reach me at  <a href="mailto:thisisrahmat@gmail.com">email</a> , or find me on
-        <a href="https://www.linkedin.com/in/rahmat-junaid/">LinkedIn</a> and
-        <a href="https://github.com/thisisrahmat">GitHub</a>.
-      </p>
-    </main>
-    <Footer />
-  </body>
-</html>
+      {
+        posts.length > 0 && (
+          <section aria-labelledby="written">
+            <h2 id="written">Things I've written</h2>
+            <PostList posts={posts} />
+            {totalPosts > posts.length && (
+              <p class="more">
+                <a href="/writing/">All writing →</a>
+              </p>
+            )}
+          </section>
+        )
+      }
+</Layout>
 
 <style>
-  .role {
-    color: var(--ink-soft);
-    font-style: italic;
-    margin-top: 0;
-    margin-bottom: 2rem;
-    font-size: 1.05rem;
+  /* Clear space between the short intro paragraphs. */
+  .intro p {
+    margin: 0 0 1.4rem;
   }
 
-  .timeline {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    counter-reset: timeline;
-  }
-
-  .timeline li {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: baseline;
-  }
-
-  .timeline li:last-child {
+  /* The first card/post's top rule doubles as the heading underline. */
+  section h2 {
     border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.5rem;
   }
 
-  .timeline .period {
-    font-family: var(--serif-body);
-    font-size: 0.85rem;
-    font-feature-settings: 'tnum' 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    padding-top: 0.15rem;
+  section {
+    margin-bottom: 3rem;
   }
 
-  .timeline h3 {
-    font-weight: 400;
-    line-height: 1.45;
-  }
-
-  .timeline .note {
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-
-  /* On narrow screens stack the period above the entry */
-  @media (max-width: 540px) {
-    .timeline li {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-      padding: 1rem 0;
-    }
-    .timeline .period {
-      padding-top: 0;
-    }
+  .more {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
   }
 </style>

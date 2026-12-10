@@ -4,19 +4,19 @@
   generous line-height, serif typography, single column.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
 
 :root {
   --bg: #f3efe7;
   --bg-elevated: #ebe5d8;
   --ink: #1c1a17;
   --ink-soft: #4a463f;
-  --ink-muted: #8a857a;
+  --ink-muted: #6b665c; /* 4.98:1 on --bg (WCAG AA) */
   --rule: #d9d2c3;
   --accent: #8b3a1f;
 
-  --serif-display: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
-  --serif-body: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+  /* Font files are configured in astro.config.mjs */
+  --font-display: var(--font-plex-mono); /* name, nav, headings, titles */
+  --font-body: var(--font-plex-sans);
 
   --measure: 36rem;
   --pad-x: clamp(1.25rem, 4vw, 2rem);
@@ -31,8 +31,8 @@
 html {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif-body);
-  font-size: 18px;
+  font-family: var(--font-body);
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -69,17 +69,17 @@ main {
 
 /* Typography */
 h1, h2, h3, h4 {
-  font-family: var(--serif-display);
+  font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.15;
   margin: 0;
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
-  font-weight: 300;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   margin-bottom: 0.5rem;
 }
 
@@ -89,7 +89,7 @@ h2 {
   text-transform: lowercase;
   letter-spacing: 0.02em;
   color: var(--ink-soft);
-  font-family: var(--serif-body);
+  font-family: var(--font-display);
   font-style: italic;
   margin-top: 3.5rem;
   margin-bottom: 1.25rem;
@@ -100,7 +100,7 @@ h2 {
 h3 {
   font-size: 1.05rem;
   font-weight: 500;
-  font-family: var(--serif-body);
+  font-family: var(--font-body);
   margin: 0;
 }
 
@@ -138,7 +138,7 @@ a:hover {
 }
 
 code {
-  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  font-family: var(--font-display);
   font-size: 0.85em;
   background: var(--bg-elevated);
   padding: 0.1em 0.4em;
@@ -181,6 +181,105 @@ li {
 .site-footer p {
   margin: 0;
   color: inherit;
+}
+
+/* Long-form content (project bodies and posts) */
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--rule);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem auto;
+  width: 4rem;
+}
+
+.prose :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem 0;
+  border-radius: 4px;
+}
+
+.prose pre {
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 1.5rem 0;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.back {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+/* Keyboard focus: always visible, never on mouse click */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: var(--pad-x);
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--bg);
+  background-image: none;
+  border-radius: 3px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--bg);
 }
 
 /* Selection */

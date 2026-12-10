@@ -1,0 +1,82 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { Project } from '../lib/content';
+
+interface Props {
+  cover: NonNullable<Project['data']['cover']>;
+}
+
+const { cover } = Astro.props;
+const WIDTHS = [720, 1080, 1600];
+const SIZES = '(max-width: 52rem) 100vw, 48rem';
+
+// Animated GIFs are served as-is: resizing them with sharp keeps only the first frame.
+const isGif = 'image' in cover && cover.image.format === 'gif';
+const poster = 'video' in cover ? await getImage({ src: cover.poster, width: 1600 }) : undefined;
+---
+
+<figure class="media">
+  {
+    'video' in cover ? (
+      <video
+        src={cover.video}
+        poster={poster?.src}
+        width={cover.poster.width}
+        height={cover.poster.height}
+        aria-label={cover.alt}
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+        preload="metadata"
+        data-autoplay
+      />
+    ) : isGif ? (
+      <img
+        src={cover.image.src}
+        width={cover.image.width}
+        height={cover.image.height}
+        alt={cover.alt}
+        loading="eager"
+        fetchpriority="high"
+      />
+    ) : (
+      <Image
+        src={cover.image}
+        alt={cover.alt}
+        widths={WIDTHS}
+        sizes={SIZES}
+        loading="eager"
+        fetchpriority="high"
+      />
+    )
+  }
+</figure>
+
+<script is:inline>
+  // Respect reduced-motion: don't autoplay demo videos (controls stay available).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[data-autoplay]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+</script>
+
+<style>
+  .media {
+    /* A little wider than the text column on large screens. */
+    width: min(100vw - 2 * var(--pad-x), 48rem);
+    margin: 0 0 2rem 50%;
+    transform: translateX(-50%);
+  }
+
+  .media :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--bg-elevated);
+  }
+</style>

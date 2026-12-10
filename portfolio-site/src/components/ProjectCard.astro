@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import { coverImage, type Project } from '../lib/content';
+import DraftBadge from './DraftBadge.astro';
+import Tags from './Tags.astro';
+
+interface Props {
+  project: Project;
+  /** Heading level for the title, so the page outline stays correct. */
+  headingLevel?: 'h2' | 'h3';
+  /** Load the cover eagerly (use for cards above the fold). */
+  eager?: boolean;
+}
+
+const { project, headingLevel = 'h3', eager = false } = Astro.props;
+const { title, summary, tags, draft, status } = project.data;
+const cover = coverImage(project);
+const Heading = headingLevel;
+---
+
+<article class="card">
+  {
+    cover && (
+      <div class="cover">
+        {/* Decorative here: the title right below names the project. */}
+        <Image
+          src={cover}
+          alt=""
+          widths={[360, 720]}
+          sizes="(max-width: 600px) 100vw, 36rem"
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      </div>
+    )
+  }
+  <div class="body">
+    <Heading class="title">
+      <a href={`/projects/${project.id}/`}>{title}</a>
+      {draft && <DraftBadge />}
+    </Heading>
+    <p class="summary">{summary}</p>
+    <div class="meta">
+      {status !== 'shipped' && <span class="status">{status}</span>}
+      <Tags tags={tags} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 300ms ease;
+  }
+
+  .card:hover .cover img {
+    transform: scale(1.02);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    border: none;
+    padding: 0;
+    margin: 0 0 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .title a {
+    background-image: none;
+  }
+
+  /* Make the whole card clickable via the title link. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.title a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .card:hover .title a {
+    color: var(--accent);
+  }
+
+  .summary {
+    margin: 0 0 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover img {
+      transition: none;
+    }
+    .card:hover .cover img {
+      transform: none;
+    }
+  }
+</style>

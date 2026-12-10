@@ -1,43 +1,122 @@
 ---
+import { Image } from 'astro:assets';
+import { SITE_TITLE } from '../consts';
+import { getPosts, getProjects } from '../lib/content';
+import { photo } from '../lib/photo';
+
 const pathname = Astro.url.pathname;
-const isActive = (href: string) => {
-  if (href === '/') return pathname === '/';
-  return pathname.startsWith(href);
-};
+const isHome = pathname === '/';
+const isActive = (href: string) => pathname.startsWith(href);
+
+// Sections with nothing published yet are left out.
+const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 
 const links = [
-  { href: '/', label: 'about' },
-  { href: '/work/', label: 'work' },
-  { href: '/writing/', label: 'writing' },
-];
+  { href: '/projects/', label: 'projects', show: projects.length > 0 },
+  { href: '/writing/', label: 'writing', show: posts.length > 0 },
+].filter((l) => l.show);
 ---
 
-<header class="site-header">
-  <nav>
-    <ul>
-      {
-        links.map((link) => (
-          <li class:list={[{ active: isActive(link.href) }]}>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+<header class:list={['site-header', { home: isHome }]}>
+  {
+    /* Your photo is the header. The image's alt text keeps your name as the
+       page heading for screen readers and search engines. */
+    photo ? (
+      isHome ? (
+        <h1 class="site-photo">
+          <Image src={photo} alt={SITE_TITLE} width={64} height={64} densities={[1, 2]} fit="cover" loading="eager" fetchpriority="high" />
+        </h1>
+      ) : (
+        <a class="site-photo small" href="/">
+          <Image src={photo} alt={`${SITE_TITLE}, home`} width={44} height={44} densities={[1, 2]} fit="cover" loading="eager" />
+        </a>
+      )
+    ) : isHome ? (
+      <h1 class="site-name">{SITE_TITLE}</h1>
+    ) : (
+      <a class="site-name" href="/">
+        {SITE_TITLE}
+      </a>
+    )
+  }
+  {
+    links.length > 0 && (
+      <nav aria-label="Main">
+        <ul>
+          {links.map((link) => (
+            <li><a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
 </header>
 
 <style>
+  .site-name {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.15;
+    color: var(--ink);
+    background-image: none;
+    margin: 0;
+  }
+
+  a.site-name:hover {
+    color: var(--accent);
+    background-image: none;
+  }
+
+  .site-photo {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 0 0.75rem;
+    border-radius: 50%;
+    background-image: none;
+  }
+
+  .site-photo.small {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.5rem;
+  }
+
+  .site-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-elevated);
+  }
+
+  a.site-photo:hover img {
+    opacity: 0.85;
+  }
+
   nav ul {
+    font-family: var(--font-display);
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0.4rem 0 0;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
     font-size: 0.95rem;
   }
 
   nav li {
     margin: 0;
+  }
+
+  /* Dot separators between links. */
+  nav li + li::before {
+    content: '·';
+    margin: 0 0.6rem;
+    color: var(--ink-muted);
   }
 
   nav a {
@@ -51,7 +130,7 @@ const links = [
     background-image: none;
   }
 
-  nav li.active a {
+  nav a[aria-current='page'] {
     color: var(--ink);
   }
 </style>
